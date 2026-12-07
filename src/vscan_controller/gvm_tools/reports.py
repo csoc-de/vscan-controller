@@ -38,11 +38,11 @@ class ReportFormatType(Enum):
 
 class GVMReports:
     def __init__(
-        self,
-        socket: UnixSocketConnection,
-        transform: EtreeCheckCommandTransform,
-        user: str,
-        password: str,
+            self,
+            socket: UnixSocketConnection,
+            transform: EtreeCheckCommandTransform,
+            user: str,
+            password: str,
     ) -> None:
         self.socket = socket
         self.transform = transform
@@ -50,16 +50,16 @@ class GVMReports:
         self.password: str = password
 
     def get_report(
-        self,
-        report_id: str | UUID,
-        *,
-        filter_string: str | None = "levels=hmlg min_qod=0",
-        filter_id: str | None = None,
-        delta_report_id: str | UUID | None = None,
-        report_format_id: str | ReportFormatType | None = None,
-        report_config_id: str | None = None,
-        ignore_pagination: bool | None = True,
-        details: bool | None = True,
+            self,
+            report_id: str | UUID,
+            *,
+            filter_string: str | None = "levels=chmlg min_qod=0",
+            filter_id: str | None = None,
+            delta_report_id: str | UUID | None = None,
+            report_format_id: str | ReportFormatType | None = None,
+            report_config_id: str | None = None,
+            ignore_pagination: bool | None = True,
+            details: bool | None = True,
     ) -> Any:
         with GMP(connection=self.socket, transform=self.transform) as gvm:
             gvm.authenticate(self.user, self.password)
@@ -75,14 +75,14 @@ class GVMReports:
             )
 
     def get_reports(
-        self,
-        *,
-        filter_string: str | None = "levels=hmlg min_qod=0",
-        filter_id: str | UUID | None = None,
-        note_details: bool | None = None,
-        override_details: bool | None = None,
-        ignore_pagination: bool | None = True,
-        details: bool | None = True,
+            self,
+            *,
+            filter_string: str | None = "levels=chmlg min_qod=0",
+            filter_id: str | UUID | None = None,
+            note_details: bool | None = None,
+            override_details: bool | None = None,
+            ignore_pagination: bool | None = True,
+            details: bool | None = True,
     ) -> Any:
         with GMP(connection=self.socket, transform=self.transform) as gvm:
             gvm.authenticate(self.user, self.password)
@@ -96,19 +96,19 @@ class GVMReports:
             )
 
     def import_report(
-        self,
-        report: str,
-        task_id: str | UUID,
-        *,
-        in_assets: bool | None = None,
+            self,
+            report: str,
+            task_id: str | UUID,
+            *,
+            in_assets: bool | None = None,
     ) -> Any:
         with GMP(connection=self.socket, transform=self.transform) as gvm:
             gvm.authenticate(self.user, self.password)
             return gvm.import_report(report, task_id, in_assets=in_assets)
 
     def delete_report(
-        self,
-        report_id: str | UUID,
+            self,
+            report_id: str | UUID,
     ) -> Any:
         with GMP(connection=self.socket, transform=self.transform) as gvm:
             gvm.authenticate(self.user, self.password)
