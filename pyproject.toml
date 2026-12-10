@@ -14,7 +14,7 @@ dependencies = [
   "python-gvm==27.7.0",
   "python-multipart==0.0.34",
   "structlog==26.1.0",
-  "uvicorn==0.54.0",
+  "uvicorn==0.55.0",
 ]
 # version = "1.0.0"
 dynamic = ["version"]
