@@ -53,7 +53,7 @@ class GVMReports:
         self,
         report_id: str | UUID,
         *,
-        filter_string: str | None = "levels=hmlg min_qod=0",
+        filter_string: str | None = "levels=chmlg min_qod=0",
         filter_id: str | None = None,
         delta_report_id: str | UUID | None = None,
         report_format_id: str | ReportFormatType | None = None,
@@ -77,7 +77,7 @@ class GVMReports:
     def get_reports(
         self,
         *,
-        filter_string: str | None = "levels=hmlg min_qod=0",
+        filter_string: str | None = "levels=chmlg min_qod=0",
         filter_id: str | UUID | None = None,
         note_details: bool | None = None,
         override_details: bool | None = None,
